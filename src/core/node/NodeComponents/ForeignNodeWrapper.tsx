@@ -9,6 +9,7 @@ export type ForeignNodeWrapper = {
   isObject: boolean;
   nodeId?: string;
   isHighlighted?: boolean;
+  onClick?: () => void;
 };
 
 export function ForeignNodeWrapper(props: ForeignNodeWrapper) {
@@ -21,7 +22,8 @@ export function ForeignNodeWrapper(props: ForeignNodeWrapper) {
       className={classNames(
         firaMono.className,
         !props.isObject ? "text-center" : "",
-        "pointer-events-none font-medium",
+        "font-medium",
+        props.onClick ? "cursor-pointer" : "pointer-events-none",
         props.isHighlighted ? "bg-[#ffd63427]" : "",
       )}
     >
@@ -31,6 +33,7 @@ export function ForeignNodeWrapper(props: ForeignNodeWrapper) {
           string
         >)}
         style={{ width: props.width, height: props.height }}
+        onClick={props.onClick}
       >
         {props.children}
       </div>

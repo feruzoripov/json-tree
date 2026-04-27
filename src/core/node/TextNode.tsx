@@ -8,6 +8,7 @@ import { getKeyColor } from "@/core/node//NodeComponents/getColors";
 import { classNames } from "@/utility/classNames";
 import { LinkBreakIcon, LinkIcon } from "@/components/icons";
 import { isContentImage } from "@/core/calculateNodeSize";
+import { useNodeEdit } from "@/store/useNodeEdit";
 
 const Node: FC<CustomNodeProps> = ({ node, x, y, hasCollapse = false }) => {
   const {
@@ -15,6 +16,7 @@ const Node: FC<CustomNodeProps> = ({ node, x, y, hasCollapse = false }) => {
     text,
     width,
     height,
+    path,
     data: { isParent, childrenCount, type },
   } = node;
   const hideCollapse = useStored((state) => state.hideCollapse);
@@ -25,12 +27,21 @@ const Node: FC<CustomNodeProps> = ({ node, x, y, hasCollapse = false }) => {
   const hoveredNodeId = useTree((state) => state.hoveredNodeId);
   const imagePreview = useStored((state) => state.imagePreview);
   const isImage = imagePreview && isContentImage(text);
+  const openEdit = useNodeEdit((s) => s.openEdit);
 
   const handleExpand = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-
     if (!isExpanded) collapseNodes(id);
     else expandNodes(id);
+  };
+
+  // Only allow editing on leaf (non-parent) text nodes
+  const canEdit = !isParent && !isImage;
+
+  const handleClick = () => {
+    if (canEdit) {
+      openEdit({ nodeId: id, singleValue: String(text), nodePath: path });
+    }
   };
 
   return (
@@ -40,6 +51,7 @@ const Node: FC<CustomNodeProps> = ({ node, x, y, hasCollapse = false }) => {
       isObject={false}
       nodeId={id}
       isHighlighted={hoveredNodeId === id}
+      onClick={canEdit ? handleClick : undefined}
     >
       {isImage ? (
         <div className="p-[5px]">

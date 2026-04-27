@@ -14,6 +14,7 @@ import Navbar from "@/components/Navbar";
 import { useTree } from "@/store/useTree";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useStored } from "@/store/useStored";
+import { useVersion } from "@/store/useVersion";
 
 const montserrat = Montserrat({ subsets: ["latin"] });
 
@@ -46,6 +47,10 @@ export default function Home() {
   useEffect(() => {
     if (isReady) {
       setContents({ contents: JSON_TEMPLATE, hasChanges: false });
+      // Save initial version as baseline
+      if (useVersion.getState().versions.length === 0) {
+        useVersion.getState().saveVersion(JSON_TEMPLATE, "Initial");
+      }
     }
   }, [isReady, setContents]);
 

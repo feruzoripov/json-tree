@@ -4,13 +4,33 @@ import { ForeignNodeWrapper } from "@/core/node/NodeComponents/ForeignNodeWrappe
 import { TextRenderer } from "@/core/node/TextRenderer";
 import { getValueColor } from "@/core/node/NodeComponents/getColors";
 import { classNames } from "@/utility/classNames";
+import { useNodeEdit } from "@/store/useNodeEdit";
 
 const Node: FC<CustomNodeProps> = ({ node, x, y }) => {
-  const { text, width, height, data } = node;
+  const { id, text, width, height, data, path } = node;
+  const openEdit = useNodeEdit((s) => s.openEdit);
+
   if (data.isEmpty) return null;
 
+  // Filter out object/array key entries (those with {n} or [n] suffixes)
+  const editablePairs: [string, string][] = text.filter(
+    (val: any) =>
+      !String(val[1]).match(/^\{\d+\}$/) && !String(val[1]).match(/^\[\d+\]$/),
+  );
+
+  const handleClick = () => {
+    if (editablePairs.length > 0) {
+      openEdit({ nodeId: id, pairs: editablePairs, nodePath: path });
+    }
+  };
+
   return (
-    <ForeignNodeWrapper isObject width={width} height={height}>
+    <ForeignNodeWrapper
+      isObject
+      width={width}
+      height={height}
+      onClick={handleClick}
+    >
       <span className="flex h-full items-center">
         <span className="flex flex-col" style={{ fontSize: "12px" }}>
           {text.map((val: any, idx: any) => {

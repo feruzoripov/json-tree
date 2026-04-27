@@ -11,6 +11,8 @@ import useToggleHide from "@/hooks/useToggleHide";
 import { CustomNode } from "@/core/node";
 import { useElementSize } from "@/hooks/useElementSize";
 import { useStored } from "@/store/useStored";
+import { useNodeEdit } from "@/store/useNodeEdit";
+import { NodeEditModal } from "@/components/modals/NodeEditModal";
 
 const Canvas = dynamic(() => import("reaflow").then((r) => r.Canvas));
 
@@ -25,6 +27,9 @@ export default function TreeEditor() {
   const direction = useTree((state) => state.direction);
   const nodes = useTree((state) => state.nodes);
   const edges = useTree((state) => state.edges);
+
+  const editTarget = useNodeEdit((s) => s.editTarget);
+  const closeEdit = useNodeEdit((s) => s.closeEdit);
 
   const [paneWidth, setPaneWidth] = useState(2000);
   const [paneHeight, setPaneHeight] = useState(2000);
@@ -143,6 +148,14 @@ export default function TreeEditor() {
           </TransformComponent>
         </TransformWrapper>
       </div>
+      <NodeEditModal
+        isOpen={!!editTarget}
+        onClose={closeEdit}
+        nodeId={editTarget?.nodeId ?? ""}
+        pairs={editTarget?.pairs}
+        singleValue={editTarget?.singleValue}
+        nodePath={editTarget?.nodePath}
+      />
     </>
   );
 }
