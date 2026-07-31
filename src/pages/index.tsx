@@ -5,16 +5,14 @@ import { Fira_Mono, Montserrat } from "next/font/google";
 import { PageSEO } from "@/components/PageSEO";
 import { classNames } from "@/utility/classNames";
 import { Allotment } from "allotment";
-import MonacoEditor from "@/components/MonacoEditor";
 import EditorInfobar from "@/components/EditorInfobar";
 import "allotment/dist/style.css";
 import { useApp } from "@/store/useApp";
-import { JSON_TEMPLATE } from "@/constants/json";
 import Navbar from "@/components/Navbar";
 import { useTree } from "@/store/useTree";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useStored } from "@/store/useStored";
-import { useVersion } from "@/store/useVersion";
+import FileBrowser from "@/components/FileBrowser";
 
 const montserrat = Montserrat({ subsets: ["latin"] });
 
@@ -46,11 +44,8 @@ export default function Home() {
 
   useEffect(() => {
     if (isReady) {
-      setContents({ contents: JSON_TEMPLATE, hasChanges: false });
-      // Save initial version as baseline
-      if (useVersion.getState().versions.length === 0) {
-        useVersion.getState().saveVersion(JSON_TEMPLATE, "Initial");
-      }
+      // Start with empty state — user picks a file from the explorer
+      setContents({ contents: "", hasChanges: false });
     }
   }, [isReady, setContents]);
 
@@ -77,13 +72,13 @@ export default function Home() {
             proportionalLayout={false}
           >
             <Allotment.Pane
-              className="h-full bg-white dark:bg-vsdark-500 dark:text-white"
-              preferredSize={isScreenLessThan ? "100%" : 450}
-              minSize={fullscreen ? 0 : 450}
-              maxSize={isScreenLessThan ? Infinity : 700}
-              visible={!fullscreen}
+              className="h-full border-r border-zinc-200 bg-white dark:border-zinc-700 dark:bg-vsdark-500"
+              preferredSize={240}
+              minSize={180}
+              maxSize={350}
+              visible={!fullscreen && !isScreenLessThan}
             >
-              <MonacoEditor />
+              <FileBrowser />
             </Allotment.Pane>
             <Allotment.Pane
               minSize={0}

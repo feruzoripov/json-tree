@@ -1,4 +1,5 @@
 import { useApp } from "@/store/useApp";
+import { useFileStore } from "@/store/useFile";
 import {
   CheckIcon,
   ErrorIcon,
@@ -9,6 +10,9 @@ import {
 
 export default function EditorInfobar() {
   const error = useApp((state) => state.error);
+  const activeFilePath = useFileStore((state) => state.activeFilePath);
+  const lastSavedAt = useFileStore((state) => state.lastSavedAt);
+
   return (
     <div className="flex h-7 w-full items-center justify-between gap-4 border-t border-zinc-300 bg-white px-2 text-xs dark:border-zinc-700 dark:bg-vsdark-500 md:px-4">
       <div className="flex items-center space-x-4">
@@ -18,6 +22,21 @@ export default function EditorInfobar() {
           </span>
           JsonTree
         </div>
+        {activeFilePath && (
+          <span className="hidden items-center gap-1 truncate text-gray-500 dark:text-gray-400 md:flex">
+            📄{" "}
+            {activeFilePath
+              .split("/")
+              .pop()
+              ?.replace(/_/g, " ")
+              .replace(/\.json$/, "")}
+            {lastSavedAt && (
+              <span className="ml-1 text-green-600 dark:text-green-400">
+                • saved
+              </span>
+            )}
+          </span>
+        )}
         <a
           href="https://github.com/BUMBAIYA/jsontree"
           target="_blank"

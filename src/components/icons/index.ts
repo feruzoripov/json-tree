@@ -18,3 +18,4 @@ export * from "./SunIcon";
 export * from "./ZoomInIcon";
 export * from "./ZoomOutIcon";
 export * from "./HistoryIcon";
+export * from "./SaveIcon";

@@ -3,7 +3,6 @@ import debounce from "lodash.debounce";
 import { contentToJson } from "@/core/json/jsonAdapter";
 import { useJson } from "@/store/useJson";
 import { useStored } from "@/store/useStored";
-import { JSON_TEMPLATE } from "@/constants/json";
 
 type SetContents = {
   contents?: string;
@@ -21,7 +20,7 @@ interface JsonActions {
 }
 
 const initialStates = {
-  contents: JSON_TEMPLATE,
+  contents: "",
   error: null as any,
   hasChanges: false,
 };

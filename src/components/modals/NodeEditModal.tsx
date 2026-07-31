@@ -3,6 +3,7 @@ import { Dialog, Transition } from "@headlessui/react";
 import { useApp } from "@/store/useApp";
 import { useJson } from "@/store/useJson";
 import { useVersion } from "@/store/useVersion";
+import { useFileStore } from "@/store/useFile";
 
 interface NodeEditModalProps {
   isOpen: boolean;
@@ -96,6 +97,12 @@ export const NodeEditModal: FC<NodeEditModalProps> = ({
 
       // Update the app
       useApp.getState().setContents({ contents: newJson, hasChanges: true });
+
+      // If editing a file from disk, save it back
+      const { activeFilePath, saveToFile } = useFileStore.getState();
+      if (activeFilePath) {
+        saveToFile(newJson);
+      }
 
       onClose();
     } catch (e: any) {
