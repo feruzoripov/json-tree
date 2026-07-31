@@ -56,8 +56,8 @@ export default function Home() {
   return (
     <div className="h-screen">
       <PageSEO
-        title="Json Tree Viewer"
-        description="Visualisation tool for json in a graph and tree form"
+        title="Disease Tree Visualizer"
+        description="Visualize and edit disease trial JSON data as interactive graphs"
       />
       <div
         className={classNames(

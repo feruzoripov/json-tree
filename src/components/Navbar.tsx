@@ -9,7 +9,7 @@ export default function Navbar() {
           <LogoIcon />
         </div>
         <h1 className="hidden text-base font-semibold dark:text-white md:inline">
-          JsonTree
+          Disease Tree Visualizer
         </h1>
       </div>
       <Toolbar />

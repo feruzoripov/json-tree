@@ -1,12 +1,6 @@
 import { useApp } from "@/store/useApp";
 import { useFileStore } from "@/store/useFile";
-import {
-  CheckIcon,
-  ErrorIcon,
-  GithubIcon,
-  JsonIcon,
-  LogoIcon,
-} from "@/components/icons";
+import { CheckIcon, ErrorIcon, JsonIcon, LogoIcon } from "@/components/icons";
 
 export default function EditorInfobar() {
   const error = useApp((state) => state.error);
@@ -20,7 +14,7 @@ export default function EditorInfobar() {
           <span className="flex h-3.5 w-3.5">
             <LogoIcon />
           </span>
-          JsonTree
+          Disease Tree Visualizer
         </div>
         {activeFilePath && (
           <span className="hidden items-center gap-1 truncate text-gray-500 dark:text-gray-400 md:flex">
@@ -37,16 +31,6 @@ export default function EditorInfobar() {
             )}
           </span>
         )}
-        <a
-          href="https://github.com/BUMBAIYA/jsontree"
-          target="_blank"
-          className="flex items-center space-x-1.5 hover:underline dark:text-white"
-        >
-          <span className="flex h-3.5 w-3.5">
-            <GithubIcon />
-          </span>
-          Github
-        </a>
       </div>
       <div className="flex items-center space-x-4">
         <span className="hidden h-4 items-center gap-1 dark:text-white sm:flex">
