@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 import { useTree } from "@/store/useTree";
 
 const initialStates = {
-  lightmode: false,
+  lightmode: true,
   hideCollapse: true,
   childrenCount: true,
   imagePreview: true,
